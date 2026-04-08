@@ -1,6 +1,7 @@
 import { NavLink, useLocation } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Zap, Wallet, CreditCard, Sparkles, Gift } from 'lucide-react'
+import { useRoutePrefetch } from '../hooks/useRoutePrefetch'
 
 const tabs = [
   { to: '/', icon: Zap, label: 'Action', badge: 3 },
@@ -12,10 +13,16 @@ const tabs = [
 
 export default function BottomNav() {
   const loc = useLocation()
+  const prefetch = useRoutePrefetch()
+
+  const prefetchTarget = (to) => {
+    prefetch([to])
+  }
+
   return (
     <nav style={{
-      position: 'fixed', bottom: 0, left: '50%', transform: 'translateX(-50%)',
-      width: '100%', maxWidth: 430,
+      position: 'absolute', bottom: 0, left: 0, right: 0,
+      width: '100%', maxWidth: '100%',
       display: 'flex', justifyContent: 'space-around', alignItems: 'flex-end',
       padding: '10px 8px calc(8px + env(safe-area-inset-bottom, 8px))',
       zIndex: 100, 
@@ -32,7 +39,10 @@ export default function BottomNav() {
         // Center AI tab gets a special elevated style
         if (t.isCenter) {
           return (
-            <NavLink key={t.to} to={t.to} style={{ textDecoration: 'none', flex: 1, textAlign: 'center' }}>
+            <NavLink key={t.to} to={t.to} style={{ textDecoration: 'none', flex: 1, textAlign: 'center' }}
+              onMouseEnter={() => prefetchTarget(t.to)}
+              onFocus={() => prefetchTarget(t.to)}
+              onTouchStart={() => prefetchTarget(t.to)}>
               <motion.div whileTap={{ scale: 0.9 }} style={{
                 display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4,
                 position: 'relative', marginTop: -18,
@@ -68,7 +78,10 @@ export default function BottomNav() {
         }
 
         return (
-          <NavLink key={t.to} to={t.to} style={{ textDecoration: 'none', flex: 1, textAlign: 'center' }}>
+          <NavLink key={t.to} to={t.to} style={{ textDecoration: 'none', flex: 1, textAlign: 'center' }}
+            onMouseEnter={() => prefetchTarget(t.to)}
+            onFocus={() => prefetchTarget(t.to)}
+            onTouchStart={() => prefetchTarget(t.to)}>
             <motion.div whileTap={{ scale: 0.95 }} style={{
               display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 6,
               position: 'relative'

@@ -1,0 +1,17 @@
+/* ═══════ UI Components — Barrel Export ═══════ */
+
+export { stagger } from './animations'
+export { Page } from './Page'
+export { AnimNum } from './AnimNum'
+export { ScrollRow } from './ScrollRow'
+export { GradientCard } from './GradientCard'
+export { Dot, SH, Num } from './Typography'
+export { Card, OrangeCard, BlueCard, WhiteCard } from './Cards'
+export { DarkPill, YMToggle, Badge, PillGroup, UrgencyPill } from './Pills'
+export { NudgeCard } from './NudgeCard'
+export { Bento, Btn, SectionLabel, ListRow } from './Layout'
+export { ActionCard } from './ActionCard'
+export { default as MoodGlyph, moodFromSeed } from './MoodGlyph'
+export { SectionKicker, MetricTile } from './SectionBlocks'
+export { FlowShell } from './FlowShell'
+export { FinancialStatTile, financialTileThemes, createFinancialTileTheme } from './FinancialTiles'

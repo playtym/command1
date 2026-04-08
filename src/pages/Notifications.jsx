@@ -7,7 +7,7 @@ import {
   ChevronRight, Smartphone, Check, X, Clock, Zap,
   TrendingUp, Sparkles, ArrowRight
 } from 'lucide-react'
-import { Page, stagger } from '../components/UI'
+import { Page, stagger, SectionLabel } from '../components/UI'
 
 /* ─── Notifications Data ─── */
 const notifications = [
@@ -18,15 +18,15 @@ const notifications = [
     iconColor: '#EF4444',
     iconBg: '#FEF2F2',
     app: 'Command Money',
-    title: "\u26a0\ufe0f \u20b910L health cover gap detected",
-    body: "Your \u20b95L policy won't cover 1 Mumbai ICU week. Top-up to \u20b915L for just \u20b9267/mo.",
+    title: "\u26a0\ufe0f \u20b910L health cover gap — yikes",
+    body: "Your \u20b95L policy won't survive a Mumbai ICU week. Top-up to \u20b915L for \u20b9267/mo — less than your Netflix.",
     impact: '\u20b910L',
     impactLabel: 'GAP',
     impactColor: '#EF4444',
     impactBg: 'linear-gradient(135deg, #FEF2F2, #FEE2E2)',
-    urgency: 'Act within 48h',
+    urgency: 'Maybe peek at this?',
     urgencyIcon: Clock,
-    cta: 'Close this gap →',
+    cta: 'Show me my options →',
     time: 'now',
     unread: true,
     context: "I'm interested in the ₹15L health insurance top-up for ₹267/month. Can you explain the coverage details?",
@@ -38,15 +38,15 @@ const notifications = [
     iconColor: '#D97706',
     iconBg: '#FFFBEB',
     app: 'Command Money',
-    title: "\u20b91.2L at risk \u2014 portfolio overweight",
-    body: 'Equity at 77% vs your 60% target. Rebalance to debt before market opens tomorrow.',
+    title: "\u20b91.2L at risk \u2014 stocks are vibing too hard",
+    body: 'Equity at 77% vs your 60% goal. Time to pocket some gains before the music stops.',
     impact: '\u20b91.2L',
     impactLabel: 'AT RISK',
     impactColor: '#D97706',
     impactBg: 'linear-gradient(135deg, #FFFBEB, #FEF3C7)',
     urgency: 'Market open tomorrow',
     urgencyIcon: Zap,
-    cta: 'Rebalance now →',
+    cta: 'Show me the plan →',
     time: '15m ago',
     unread: true,
     context: "My portfolio equity allocation is at 77% vs my 60% target. Should I rebalance ₹1.2L to debt?",
@@ -58,15 +58,15 @@ const notifications = [
     iconColor: '#059669',
     iconBg: '#ECFDF5',
     app: 'Command Money',
-    title: 'Earn +₹4,900/yr on idle cash',
-    body: 'Move ₹1.3L from HDFC Savings (3%) to Liquid Fund (7.2%). One-tap transfer.',
+    title: 'Your cash could be earning 2.4x more 💰',
+    body: '₹1.3L in HDFC Savings (3%) → Liquid Fund (7.2%). Same access, way more returns.',
     impact: '+₹4.9K',
     impactLabel: 'extra/year',
     impactColor: '#059669',
     impactBg: 'linear-gradient(135deg, #ECFDF5, #D1FAE5)',
     urgency: '1-tap move',
     urgencyIcon: Zap,
-    cta: 'Move money →',
+    cta: 'How does this work? →',
     time: '1 hour ago',
     unread: true,
     context: "I have ₹15,000 surplus cash in my account. You suggested investing it. What's the best fund for this right now?",
@@ -78,15 +78,15 @@ const notifications = [
     iconColor: '#4338CA',
     iconBg: '#EEF2FF',
     app: 'Command Money',
-    title: 'Claim ₹15,600 tax refund before Mar 31',
-    body: 'Invest ₹50K in NPS under 80CCD(1B). 26 days left.',
+    title: '₹15,600 from the taxman — don\'t leave it on the table',
+    body: '₹50K in NPS = guaranteed ₹15.6K back. 26 days to claim it.',
     impact: '₹15.6K',
     impactLabel: 'tax refund',
     impactColor: '#4338CA',
     impactBg: 'linear-gradient(135deg, #EEF2FF, #E0E7FF)',
     urgency: 'Before Mar 31',
     urgencyIcon: Clock,
-    cta: 'Claim refund →',
+    cta: 'Break it down for me →',
     time: '2 hours ago',
     unread: false,
     context: "How can I save more on taxes? What about NPS under 80CCD(1B)?",
@@ -98,15 +98,15 @@ const notifications = [
     iconColor: '#B45309',
     iconBg: '#FFFBEB',
     app: 'Command Money',
-    title: '₹1,600 overspend on food delivery',
-    body: '₹8.4K this month vs ₹6.8K last month (+23%). Set a weekly cap?',
+    title: '₹1,600 extra on food delivery this month 🍜',
+    body: '₹8.4K vs ₹6.8K last month. The biryani habit is getting expensive.',
     impact: '+₹1.6K',
     impactLabel: 'overspend',
     impactColor: '#B45309',
     impactBg: 'linear-gradient(135deg, #FFFBEB, #FEF3C7)',
     urgency: 'Set cap now',
     urgencyIcon: Zap,
-    cta: 'Set spending cap →',
+    cta: 'Show me the damage →',
     time: '3 hours ago',
     unread: false,
     context: "Show me my spending breakdown for this month. I feel like food delivery is too high.",
@@ -118,15 +118,15 @@ const notifications = [
     iconColor: '#0F172A',
     iconBg: '#F1F5F9',
     app: 'Command Money',
-    title: '₹47,832 credit card bill in 3 days',
-    body: 'HDFC Infinia outstanding. Auto-pay is set. Tap to review.',
+    title: 'HDFC card bill in 3 days (chill, autopay\'s on)',
+    body: 'HDFC Infinia — ₹47,832 due. You\'re covered. Just wanted you to know.',
     impact: '₹47.8K',
     impactLabel: 'due soon',
     impactColor: '#0F172A',
     impactBg: 'linear-gradient(135deg, #F1F5F9, #E2E8F0)',
     urgency: '3 days left',
     urgencyIcon: Clock,
-    cta: 'Review bill →',
+    cta: 'View details →',
     time: '5 hours ago',
     unread: false,
     context: "Show me my upcoming bills",
@@ -138,15 +138,15 @@ const notifications = [
     iconColor: '#7C3AED',
     iconBg: '#F5F3FF',
     app: 'Command Money',
-    title: '+240 points this week!',
-    body: '2 more actions to unlock Gold milestone bonus.',
+    title: 'You crushed it — 240 points this week! 🎉',
+    body: '2 more actions and that Gold milestone bonus is all yours.',
     impact: '+240',
     impactLabel: 'points earned',
     impactColor: '#7C3AED',
     impactBg: 'linear-gradient(135deg, #F5F3FF, #EDE9FE)',
     urgency: '2 actions away',
     urgencyIcon: Flame,
-    cta: 'Earn more →',
+    cta: 'Keep going →',
     time: '6 hours ago',
     unread: false,
     context: "Show me my reward status and how to earn more points",
@@ -158,13 +158,13 @@ const notifications = [
     iconColor: '#059669',
     iconBg: '#ECFDF5',
     app: 'Command Money',
-    title: '18-day streak! Keep it alive',
-    body: 'Check in tomorrow to maintain your streak and earn bonus.',
+    title: '18-day streak! Don\'t you dare stop now 🔥',
+    body: 'Open the app tomorrow. That\'s literally all you have to do. Free points.',
     impact: '18',
     impactLabel: 'day streak',
     impactColor: '#059669',
     impactBg: 'linear-gradient(135deg, #ECFDF5, #D1FAE5)',
-    urgency: "Don't break it",
+    urgency: "Don't break it!",
     urgencyIcon: Flame,
     cta: 'Check in →',
     time: '1 day ago',
@@ -353,7 +353,7 @@ export default function Notifications() {
   }
 
   return (
-    <Page paddingTop={60} bg="#F5F5F4">
+    <Page paddingTop={60} bg="var(--bg-2)">
       {/* Header */}
       <motion.div 
         initial={{ opacity: 0, y: 10 }}
@@ -457,12 +457,7 @@ export default function Notifications() {
             {/* Unread section */}
             {activeNotifs.filter(n => n.unread).length > 0 && (
               <div style={{ marginBottom: 24 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12, paddingLeft: 4 }}>
-                  <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#6366F1' }} />
-                  <h3 style={{ fontSize: 11, fontWeight: 800, color: '#0F172A', letterSpacing: 1.5, textTransform: 'uppercase' }}>
-                    New
-                  </h3>
-                </div>
+                <SectionLabel color="#6366F1">New</SectionLabel>
                 <div style={{ background: '#fff', borderRadius: 24, overflow: 'hidden', border: '1px solid rgba(0,0,0,0.06)' }}>
                   {activeNotifs.filter(n => n.unread).map((notif, i, arr) => {
                     const Icon = notif.icon
@@ -520,12 +515,7 @@ export default function Notifications() {
             {/* Earlier section */}
             {activeNotifs.filter(n => !n.unread).length > 0 && (
               <div style={{ marginBottom: 24 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12, paddingLeft: 4 }}>
-                  <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#94A3B8' }} />
-                  <h3 style={{ fontSize: 11, fontWeight: 800, color: '#64748B', letterSpacing: 1.5, textTransform: 'uppercase' }}>
-                    Earlier
-                  </h3>
-                </div>
+                <SectionLabel color="#94A3B8">Earlier</SectionLabel>
                 <div style={{ background: '#fff', borderRadius: 24, overflow: 'hidden', border: '1px solid rgba(0,0,0,0.06)' }}>
                   {activeNotifs.filter(n => !n.unread).map((notif, i, arr) => {
                     const Icon = notif.icon
